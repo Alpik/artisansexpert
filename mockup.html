@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOIT'URIEN - Couvreur Brest & Finistère | Maquette Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Couleurs personnalisées pour l'identité "Nano Banana" / Artisan Moderne */
+        :root {
+            --slate-blue: #1e293b; /* Couleur Ardoise */
+            --safety-orange: #f97316; /* Couleur Action/Urgence */
+            --clean-white: #f8fafc;
+        }
+        .font-hand {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif; /* Fallback pour un style un peu "dessin" */
+        }
+        .clip-slant {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <!-- BANDEAU D'URGENCE (Top Bar) -->
+    <div class="bg-slate-900 text-white py-2 text-center text-sm md:text-base font-bold tracking-wide">
+        <i class="fas fa-exclamation-circle text-orange-500 mr-2"></i>
+        Intervention Fuite & Urgence 7j/7 sur Brest et alentours
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo Placeholder -->
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div>
+                    <span class="text-2xl font-black text-slate-800 tracking-tighter">TOIT'<span class="text-orange-500">URIEN</span></span>
+                    <p class="text-xs text-slate-500 font-medium uppercase tracking-widest">Couvreur Zingueur Brest</p>
+                </div>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-6 font-medium text-slate-600">
+                <a href="#" class="hover:text-orange-500">Nos Services</a>
+                <a href="#" class="hover:text-orange-500">Réalisations</a>
+                <a href="#" class="hover:text-orange-500">Avis Clients</a>
+            </div>
+
+            <!-- CTA Button -->
+            <a href="tel:0648343808" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-full font-bold shadow-lg transition transform hover:scale-105 flex items-center gap-2">
+                <i class="fas fa-phone-alt"></i>
+                <span class="hidden sm:inline">06 48 34 38 08</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (L'accroche) -->
+    <header class="relative bg-slate-800 text-white pt-20 pb-32 clip-slant overflow-hidden">
+        <!-- Background Overlay Code -->
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-800 to-transparent opacity-90 z-10"></div>
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1628131378276-8f3f84738779?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-40 z-0"></div>
+
+        <div class="container mx-auto px-4 relative z-20 flex flex-col md:flex-row items-center gap-12">
+            
+            <!-- Texte accrocheur -->
+            <div class="md:w-1/2 space-y-6">
+                <div class="inline-block bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-bold mb-2">
+                    <i class="fas fa-check-circle mr-1"></i> Artisan Local Certifié RGE
+                </div>
+                <h1 class="text-4xl md:text-6xl font-black leading-tight">
+                    Votre Toiture mérite <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-300">l'Excellence Bretonne</span>.
+                </h1>
+                <p class="text-lg text-slate-300">
+                    Spécialiste ardoise, zinc et étanchéité à Brest. Ne laissez pas la mousse ou une fuite détruire votre capital immobilier.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <button class="bg-orange-500 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-xl hover:bg-orange-600 transition">
+                        Demander un Devis Gratuit
+                    </button>
+                    <button class="bg-white/10 backdrop-blur text-white border border-white/30 px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/20 transition flex items-center gap-2 justify-center">
+                        <i class="fab fa-whatsapp text-green-400 text-2xl"></i> Envoyer une photo
+                    </button>
+                </div>
+                <!-- Trust Badges -->
+                <div class="flex gap-4 pt-4 opacity-80 grayscale hover:grayscale-0 transition duration-500">
+                    <div class="h-12 w-24 bg-white/10 rounded flex items-center justify-center text-xs font-bold border border-white/20">QUALIBAT RGE</div>
+                    <div class="h-12 w-24 bg-white/10 rounded flex items-center justify-center text-xs font-bold border border-white/20">DÉCENNALE</div>
+                    <div class="h-12 w-24 bg-white/10 rounded flex items-center justify-center text-xs font-bold border border-white/20">ARTISAN</div>
+                </div>
+            </div>
+
+            <!-- Illustration "Nano Banana" Style (Placeholder) -->
+            <div class="md:w-1/2 relative hidden md:block">
+                <div class="bg-white p-6 rounded-2xl shadow-2xl transform rotate-2 hover:rotate-0 transition duration-500">
+                    <!-- Placeholder pour l'image générée -->
+                    <div class="bg-slate-100 rounded-xl h-64 flex items-center justify-center border-2 border-dashed border-slate-300 relative overflow-hidden group">
+                        <div class="text-center p-4">
+                            <i class="fas fa-user-astronaut text-6xl text-slate-300 mb-4 group-hover:scale-110 transition"></i>
+                            <p class="text-sm text-slate-500 font-mono">
+                                [PLACEHOLDER IMAGE]<br>
+                                "Nano Banana Couvreur"<br>
+                                Un personnage 3D sympathique avec casque de chantier<br>
+                                tenant une ardoise et souriant.
+                            </p>
+                        </div>
+                        <!-- Badge flottant -->
+                        <div class="absolute -top-4 -right-4 bg-yellow-400 text-slate-900 font-bold w-20 h-20 rounded-full flex items-center justify-center shadow-lg transform rotate-12">
+                            5/5<br>Google
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-slate-800">Mr. Amaury Urien</p>
+                            <p class="text-sm text-slate-500">Gérant & Expert</p>
+                        </div>
+                        <div class="text-orange-500 text-xl">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SERVICES GRID (La Palette d'Offres) -->
+    <section class="py-20 container mx-auto px-4 -mt-20 relative z-30">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Card 1: Rénovation/Couverture -->
+            <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition hover:-translate-y-2 border-b-4 border-orange-500 group">
+                <div class="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center text-orange-500 text-2xl mb-6 group-hover:bg-orange-500 group-hover:text-white transition">
+                    <i class="fas fa-hammer"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-slate-800">Rénovation & Ardoise</h3>
+                <p class="text-slate-600 mb-4 text-sm leading-relaxed">
+                    Spécialiste de l'ardoise naturelle et du zinc. Remplacement complet ou réparation partielle. Crochets inox marine garantis.
+                </p>
+                <a href="#" class="text-orange-600 font-bold text-sm hover:underline">Voir les chantiers <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <!-- Card 2: Le "Money Maker" (Démoussage) -->
+            <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition hover:-translate-y-2 border-b-4 border-blue-500 group">
+                <div class="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition">
+                    <i class="fas fa-spray-can"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-slate-800">Nettoyage & Hydrofuge</h3>
+                <p class="text-slate-600 mb-4 text-sm leading-relaxed">
+                    Traitement anti-mousse curatif et préventif. Redonnez l'éclat du neuf à votre toit et prolongez sa durée de vie de 10 ans.
+                </p>
+                <div class="inline-block bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold">Produits Bio-sourcés dispos</div>
+            </div>
+
+            <!-- Card 3: Isolation (RGE) -->
+            <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition hover:-translate-y-2 border-b-4 border-green-500 group">
+                <div class="w-14 h-14 bg-green-50 rounded-full flex items-center justify-center text-green-600 text-2xl mb-6 group-hover:bg-green-600 group-hover:text-white transition">
+                    <i class="fas fa-temperature-low"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-slate-800">Isolation & Velux</h3>
+                <p class="text-slate-600 mb-4 text-sm leading-relaxed">
+                    Installation de fenêtres de toit Velux® dernière génération et isolation des combles. <strong>Éligible aux aides de l'État (MaPrimeRenov).</strong>
+                </p>
+                <a href="#" class="text-green-600 font-bold text-sm hover:underline">Calculer mes aides <i class="fas fa-calculator ml-1"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION TECHNIQUE VELUX (Illustration Plan) -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <!-- Mockup Plan Technique -->
+                <div class="relative bg-blue-900 rounded-3xl p-6 shadow-2xl rotate-1 hover:rotate-0 transition duration-500">
+                    <div class="absolute -top-6 -left-6 w-20 h-20 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold z-10 animate-bounce">
+                        + Lumineux
+                    </div>
+                    <div class="border-2 border-white/30 rounded-xl p-4 bg-blue-800/50 backdrop-blur">
+                        <!-- Illustration SVG Placeholder for Velux Plan -->
+                        <div class="aspect-video bg-blue-900 rounded border border-blue-500/30 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 grid grid-cols-12 grid-rows-6 gap-1 opacity-20">
+                                <!-- Grid effect -->
+                                <div class="col-span-1 row-span-6 border-r border-blue-400"></div>
+                                <div class="col-span-1 row-span-6 border-r border-blue-400"></div>
+                                <div class="col-span-1 row-span-6 border-r border-blue-400"></div>
+                                <div class="col-span-12 row-span-1 border-b border-blue-400"></div>
+                                <div class="col-span-12 row-span-1 border-b border-blue-400"></div>
+                            </div>
+                            <div class="text-center text-blue-200">
+                                <i class="far fa-window-maximize text-6xl mb-2"></i>
+                                <p class="font-mono text-xs uppercase tracking-widest">[Schéma Technique Velux]</p>
+                                <p class="text-[10px] text-blue-400">Coupe transversale / Isolation / Raccord</p>
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-4 text-blue-200 text-xs font-mono">
+                            <span>Modèle: Confort</span>
+                            <span>Gain: +40% Lumière</span>
+                            <span>Raccord: Étanche</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-1/2 space-y-6">
+                <h2 class="text-3xl md:text-4xl font-black text-slate-800">Lumière & Isolation : <br><span class="text-blue-600">L'expertise Velux.</span></h2>
+                <p class="text-slate-600 text-lg">
+                    Une mauvaise pose de Velux, c'est l'assurance d'une infiltration d'eau dans 5 ans. Chez Toit'Urien, nous posons les raccords d'étanchéité selon les normes strictes du DTU.
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-3">
+                        <div class="w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs"><i class="fas fa-check"></i></div>
+                        <span class="font-medium text-slate-700">Remplacement sans dégâts intérieurs</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <div class="w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs"><i class="fas fa-check"></i></div>
+                        <span class="font-medium text-slate-700">Volets roulants solaires (sans fil)</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <div class="w-6 h-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xs"><i class="fas fa-check"></i></div>
+                        <span class="font-medium text-slate-700">Garantie décennale incluse</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION AVANT / APRÈS (Démoussage) -->
+    <section class="py-20 bg-slate-100">
+        <div class="container mx-auto px-4 text-center mb-12">
+            <h2 class="text-3xl font-black text-slate-800 mb-4">La Preuve par l'Image</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto">Glissez pour voir la différence. Un toit propre n'est pas qu'esthétique, il est étanche.</p>
+        </div>
+
+        <div class="container mx-auto px-4 max-w-5xl">
+            <!-- Mockup Slider Interactive Component -->
+            <div class="relative w-full aspect-[16/9] md:aspect-[21/9] rounded-2xl overflow-hidden shadow-2xl border-4 border-white cursor-ew-resize group">
+                
+                <!-- Image "APRÈS" (Fond) -->
+                <div class="absolute inset-0 bg-slate-300 flex items-center justify-center">
+                    <div class="w-full h-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-sparkles text-6xl text-blue-500 mb-4"></i>
+                            <h3 class="text-2xl font-bold text-blue-900">TOIT SAIN & PROTÉGÉ</h3>
+                            <p class="text-blue-700">Après Traitement Hydrofuge</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image "AVANT" (Overlay clip) - Simulation à 50% -->
+                <div class="absolute inset-0 bg-slate-600 w-1/2 overflow-hidden border-r-4 border-white shadow-xl relative">
+                     <div class="absolute inset-0 w-[200%] bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center">
+                        <div class="text-center ml-20"> <!-- Offset pour centrer visuellement dans la partie visible -->
+                            <i class="fas fa-bacteria text-6xl text-green-500 mb-4 opacity-70"></i>
+                            <h3 class="text-2xl font-bold text-white">TOIT MOUSSU</h3>
+                            <p class="text-slate-300">Risque de porosité</p>
+                        </div>
+                     </div>
+                     <!-- Slider Handle Mockup -->
+                     <div class="absolute right-0 top-1/2 -mt-6 -mr-6 w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-white shadow-lg border-2 border-white z-20">
+                        <i class="fas fa-arrows-alt-h"></i>
+                     </div>
+                </div>
+            </div>
+            <p class="text-center text-xs text-slate-400 mt-4 italic">*Photo réelle d'un chantier à Plouzané</p>
+        </div>
+    </section>
+
+    <!-- SECTION SOCIAL PROOF (Avis Google) -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col items-center justify-center mb-10">
+                <div class="flex text-orange-400 text-3xl mb-2">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800">4.9/5 sur Google (102 avis)</h2>
+                <p class="text-slate-500">La référence qualité à Brest</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Avis 1 -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 relative">
+                    <i class="fas fa-quote-left text-4xl text-slate-200 absolute top-4 left-4"></i>
+                    <p class="text-slate-700 italic relative z-10 mb-4">"Monsieur Urien a sauvé notre toiture après la tempête Ciaran. Intervention rapide le samedi, prix honnête et travail propre."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">C</div>
+                        <div>
+                            <p class="font-bold text-sm">Clémence B.</p>
+                            <p class="text-xs text-slate-500">Brest Saint-Marc</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Avis 2 -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 relative">
+                    <i class="fas fa-quote-left text-4xl text-slate-200 absolute top-4 left-4"></i>
+                    <p class="text-slate-700 italic relative z-10 mb-4">"J'avais peur des arnaques. Avec Toit'Urien, devis clair, pas de surprise, et un chantier nettoyé tous les soirs."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">M</div>
+                        <div>
+                            <p class="font-bold text-sm">Marc Le Gall</p>
+                            <p class="text-xs text-slate-500">Guipavas</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Avis 3 -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 relative">
+                    <i class="fas fa-quote-left text-4xl text-slate-200 absolute top-4 left-4"></i>
+                    <p class="text-slate-700 italic relative z-10 mb-4">"Pose de 3 Velux + isolation. On sent vraiment la différence de chaleur. Je recommande pour le RGE."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">S</div>
+                        <div>
+                            <p class="font-bold text-sm">Sophie T.</p>
+                            <p class="text-xs text-slate-500">Plouzané</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SEO & CONTACT -->
+    <footer class="bg-slate-900 text-slate-400 py-12">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+            <div>
+                <h4 class="text-white font-bold text-lg mb-4">TOIT'URIEN</h4>
+                <p class="mb-4">Artisan Couvreur de père en fils (façon de parler, mais l'esprit est là). Qualité, Sécurité, Proximité.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-8 h-8 bg-slate-800 rounded flex items-center justify-center hover:bg-orange-500 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-8 h-8 bg-slate-800 rounded flex items-center justify-center hover:bg-orange-500 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold text-lg mb-4">Contact Rapide</h4>
+                <ul class="space-y-2">
+                    <li><i class="fas fa-phone mr-2 text-orange-500"></i> 06 48 34 38 08</li>
+                    <li><i class="fas fa-envelope mr-2 text-orange-500"></i> contact@toiturien.bzh</li>
+                    <li><i class="fas fa-map-marker-alt mr-2 text-orange-500"></i> 25 Rue de la Fraternité,<br>29200 Brest</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold text-lg mb-4">Zone d'intervention</h4>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <span class="hover:text-white cursor-pointer">Couvreur Brest</span>
+                    <span class="hover:text-white cursor-pointer">Couvreur Gouesnou</span>
+                    <span class="hover:text-white cursor-pointer">Couvreur Guipavas</span>
+                    <span class="hover:text-white cursor-pointer">Couvreur Plouzané</span>
+                    <span class="hover:text-white cursor-pointer">Couvreur Bohars</span>
+                    <span class="hover:text-white cursor-pointer">Couvreur Le Relecq</span>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold text-lg mb-4">Mentions</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#" class="hover:text-white">Mentions Légales</a></li>
+                    <li><a href="#" class="hover:text-white">Politique de Confidentialité</a></li>
+                    <li>Numéro SIRET : 822 513 560</li>
+                    <li>Assurance Décennale : MAAF Pro</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-slate-800 mt-12 pt-8 text-center text-xs">
+            &copy; 2024 TOIT'URIEN - Fièrement propulsé par [VOTRE AGENCE] - Site rapide et écologique.
+        </div>
+    </footer>
+
+    <!-- STICKY MOBILE CTA (Apparaît seulement sur mobile) -->
+    <div class="md:hidden fixed bottom-4 left-4 right-4 bg-white p-2 rounded-full shadow-2xl flex items-center justify-between border border-slate-200 z-50">
+        <a href="tel:0648343808" class="flex-1 bg-orange-500 text-white text-center py-3 rounded-full font-bold shadow-md pulse-animation">
+            <i class="fas fa-phone mr-2"></i> Appeler
+        </a>
+        <a href="#devis" class="flex-1 text-slate-700 text-center py-3 font-bold text-sm">
+            Devis en ligne
+        </a>
+    </div>
+
+</body>
+</html>
