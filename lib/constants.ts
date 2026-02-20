@@ -1,68 +1,139 @@
-export const BUSINESS_INFO = {
-  name: "Xavier Multiservice Habitat",
-  tagline: "Couverture - Charpente - Terrasse à Brest",
-  owner: "Xavier",
-  ownerTitle: "Gérant & Expert Couvreur",
+export const BRAND = {
+  name: "artisansEXPERT",
+  tagline: "L'Excellence Artisanale",
+  description:
+    "Des artisans qualifiés pour tous vos travaux de rénovation, construction et aménagement.",
   phone: "07 83 55 10 44",
-  phoneLink: "tel:0783551044",
+  phoneLink: "tel:+33783551044",
+  email: "contact@artisansexpert.fr",
   address: {
     street: "11 Rue Michel Ollivier",
     city: "29200 Brest",
     full: "11 Rue Michel Ollivier, 29200 Brest",
   },
   googleRating: 4.9,
-  googleReviews: 10,
+  googleReviews: 47,
+  since: "2008",
   socialLinks: {
     facebook: "#",
     instagram: "#",
   },
   hours: {
-    weekdays: "08:00 - 17:00",
-    weekend: "Fermé",
+    weekdays: "08:00 – 18:00",
+    saturday: "09:00 – 12:00",
+    sunday: "Fermé",
   },
 };
+
+// Keep legacy alias for components not yet migrated
+export const BUSINESS_INFO = BRAND;
+
+export const NAV_LINKS = [
+  { href: "#services", label: "Services" },
+  { href: "#realisations", label: "Réalisations" },
+  { href: "#avis", label: "Avis" },
+];
 
 export const SERVICES = [
   {
     id: "couverture",
-    title: "Couverture",
+    number: "01",
+    title: "Couverture & Toiture",
     description:
-      "30 ans d'expérience en couverture. Réparation, rénovation complète ou installation de toiture neuve. Expertise reconnue dans le domaine.",
-    icon: "Hammer",
-    color: "blue",
-    link: "#devis",
-    linkText: "Demander un devis",
+      "Réparation, rénovation et pose de toiture neuve. Ardoise, tuile, zinc — chaque matériau maîtrisé avec précision.",
   },
   {
     id: "charpente",
+    number: "02",
     title: "Charpenterie",
     description:
-      "Garantissez la solidité et la durabilité de votre toiture. Fort de multiples expériences en entreprises du bâtiment.",
-    icon: "Building",
-    color: "blue",
-    link: "#devis",
-    linkText: "Demander un devis",
+      "Charpente traditionnelle et industrielle. Structure solide et durable pour la longévité de votre habitat.",
+  },
+  {
+    id: "maconnerie",
+    number: "03",
+    title: "Maçonnerie",
+    description:
+      "Gros œuvre, enduits, rénovation de façades. Des fondations aux finitions, l'expertise au service de votre projet.",
   },
   {
     id: "terrasse",
-    title: "Construction de Terrasses",
+    number: "04",
+    title: "Terrasses & Extérieurs",
     description:
-      "Solutions personnalisées pour transformer votre jardin en un véritable havre de paix. Aménagement d'espaces extérieurs de qualité.",
-    icon: "TreePine",
-    color: "blue",
-    link: "#devis",
-    linkText: "Demander un devis",
+      "Construction et aménagement de terrasses sur mesure. Bois, composite, carrelage — votre espace extérieur idéal.",
   },
+  {
+    id: "isolation",
+    number: "05",
+    title: "Isolation & Plâtrerie",
+    description:
+      "Isolation thermique et acoustique, plâtrerie fine. Confort et performance énergétique pour votre logement.",
+  },
+  {
+    id: "renovation",
+    number: "06",
+    title: "Rénovation Complète",
+    description:
+      "De la conception à la livraison, nous pilotons votre projet de rénovation globale avec un interlocuteur unique.",
+  },
+];
+
+export const STATS = [
+  { value: 15, suffix: "+", label: "Années d'expérience" },
+  { value: 500, suffix: "+", label: "Projets réalisés" },
+  { value: 98, suffix: "%", label: "Clients satisfaits" },
+  { value: 4.9, suffix: "★", label: "Note Google" },
 ];
 
 export const TESTIMONIALS = [
   {
     id: 1,
-    text: "Avis clients bientôt disponibles. Nous sommes fiers de notre note de 4.9/5 sur Google.",
-    author: "Client satisfait",
+    text: "Travail impeccable sur notre toiture. Équipe sérieuse, ponctuelle et très professionnelle. Je recommande vivement artisansEXPERT pour la qualité de leur travail.",
+    author: "Marie L.",
     location: "Brest",
-    initial: "C",
-    color: "blue",
+    rating: 5,
+  },
+  {
+    id: 2,
+    text: "Notre terrasse a été réalisée dans les délais prévus avec des matériaux de qualité. Le résultat dépasse nos attentes. Bravo à toute l'équipe !",
+    author: "Thomas R.",
+    location: "Guipavas",
+    rating: 5,
+  },
+  {
+    id: 3,
+    text: "Très satisfait de la rénovation de notre façade. Propres, organisés, et un vrai savoir-faire artisanal. C'est rassurant de travailler avec de vrais professionnels.",
+    author: "Isabelle M.",
+    location: "Plouzané",
+    rating: 5,
+  },
+];
+
+export const ENGAGEMENTS = [
+  {
+    number: "I",
+    title: "Devis détaillé",
+    description:
+      "Chaque projet commence par une visite sur site et un devis gratuit, transparent, sans surprise.",
+  },
+  {
+    number: "II",
+    title: "Artisans certifiés",
+    description:
+      "Tous nos artisans sont qualifiés, assurés et formés aux dernières normes du bâtiment.",
+  },
+  {
+    number: "III",
+    title: "Délais respectés",
+    description:
+      "Nous nous engageons sur des délais précis et les tenons. Votre temps est précieux.",
+  },
+  {
+    number: "IV",
+    title: "Garantie décennale",
+    description:
+      "Tous nos travaux sont couverts par notre assurance décennale pour votre tranquillité d'esprit.",
   },
 ];
 
@@ -75,24 +146,14 @@ export const COVERAGE_AREAS = [
   "Le Relecq-Kerhuon",
   "Guilers",
   "Saint-Renan",
+  "Landerneau",
+  "Lesneven",
 ];
 
+export const KEY_STATS = STATS;
 export const TRUST_BADGES = [
-  { label: "30 ANS D'EXPÉRIENCE" },
-  { label: "ARTISAN" },
+  { label: "15 ANS D'EXPÉRIENCE" },
+  { label: "ARTISANS CERTIFIÉS" },
   { label: "DEVIS GRATUIT" },
 ];
-
-export const NAV_LINKS = [
-  { href: "/#services", label: "Nos Services" },
-  { href: "/#devis", label: "Devis Gratuit" },
-];
-
-export const KEY_STATS = [
-  { value: "30+", label: "Années d'expérience", icon: "Calendar" },
-  { value: "4.9★", label: "Note Google (10+ avis)", icon: "Star" },
-  { value: "3", label: "Services proposés", icon: "Wrench" },
-  { value: "7j/7", label: "Disponible sur RDV", icon: "Clock" },
-];
-
 export const INTERVENTION_RADIUS = "30km autour de Brest";

@@ -1,25 +1,34 @@
 "use client";
 
-import Link from "next/link";
-import { Phone } from "lucide-react";
-import { BUSINESS_INFO } from "@/lib/constants";
-
 export default function MobileCTA() {
   return (
-    <div className="md:hidden fixed bottom-4 left-4 right-4 bg-white p-2 rounded-full shadow-2xl flex items-center justify-between border border-slate-200 z-50">
+    <div
+      className="md:hidden fixed bottom-4 left-4 right-4 flex items-stretch z-50 overflow-hidden"
+      style={{ border: "1px solid var(--gold-border)" }}
+    >
       <a
-        href={BUSINESS_INFO.phoneLink}
-        className="flex-1 bg-blue-600 text-white text-center py-3 rounded-full font-bold shadow-md pulse-animation flex items-center justify-center gap-2"
+        href="#services"
+        className="flex-1 flex items-center justify-center py-4 text-[11px] font-bold tracking-[0.15em] uppercase"
+        style={{
+          background: "var(--surface)",
+          color: "var(--cream)",
+          fontFamily: "var(--font-syne)",
+        }}
       >
-        <Phone className="w-4 h-4" />
-        Appeler
+        Services
       </a>
-      <Link
-        href="/#devis"
-        className="flex-1 text-slate-700 text-center py-3 font-bold text-sm"
+      <div style={{ width: "1px", background: "var(--border-gold)" }} />
+      <a
+        href="#devis"
+        className="flex-1 flex items-center justify-center py-4 text-[11px] font-bold tracking-[0.15em] uppercase pulse-animation"
+        style={{
+          background: "var(--gold)",
+          color: "var(--dark)",
+          fontFamily: "var(--font-syne)",
+        }}
       >
-        Devis en ligne
-      </Link>
+        Devis gratuit
+      </a>
     </div>
   );
 }

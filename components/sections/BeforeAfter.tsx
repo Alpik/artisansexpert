@@ -1,76 +1,144 @@
 "use client";
 
-import { Calendar, Wrench, Star, Clock, MapPin } from "lucide-react";
-import { KEY_STATS, COVERAGE_AREAS, INTERVENTION_RADIUS } from "@/lib/constants";
+import { useEffect, useRef } from "react";
+import { ENGAGEMENTS } from "@/lib/constants";
 
-const iconMap: Record<string, React.ElementType> = {
-  Calendar,
-  Wrench,
-  Star,
-  Clock,
-};
+export default function BeforeAfter() {
+  const sectionRef = useRef<HTMLDivElement>(null);
 
-export default function ExpertiseZones() {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.querySelectorAll(".reveal").forEach((el, i) => {
+            setTimeout(() => el.classList.add("visible"), i * 120);
+          });
+        });
+      },
+      { threshold: 0.08 }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="expertise" className="py-20 bg-slate-100 bg-texture">
-      <div className="container mx-auto px-4">
-        {/* Titre */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-black text-slate-800 mb-4">
-            Notre Expertise
+    <section
+      ref={sectionRef}
+      id="engagements"
+      className="py-32 relative overflow-hidden"
+      style={{ background: "var(--surface)" }}
+    >
+      {/* Subtle grid background */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, rgba(191,153,68,0.035) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(191,153,68,0.035) 1px, transparent 1px)
+          `,
+          backgroundSize: "60px 60px",
+        }}
+      />
+
+      {/* Large decorative numeral */}
+      <div
+        className="absolute -top-8 -right-4 pointer-events-none select-none hidden lg:block"
+        style={{
+          fontFamily: "var(--font-cormorant)",
+          fontSize: "28vw",
+          fontWeight: 700,
+          color: "transparent",
+          WebkitTextStroke: "1px rgba(191,153,68,0.045)",
+          lineHeight: 1,
+        }}
+      >
+        IV
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 md:px-14 lg:px-24 xl:px-32 relative">
+        {/* Header */}
+        <div className="mb-20 reveal">
+          <div className="flex items-center gap-4 mb-5">
+            <div className="h-px w-8" style={{ background: "var(--gold)" }} />
+            <span
+              className="text-[10px] tracking-[0.32em] uppercase"
+              style={{ color: "var(--gold)", fontFamily: "var(--font-syne)" }}
+            >
+              Nos engagements
+            </span>
+          </div>
+          <h2
+            style={{
+              fontFamily: "var(--font-cormorant)",
+              fontSize: "clamp(44px, 5.5vw, 76px)",
+              fontWeight: 400,
+              fontStyle: "italic",
+              color: "var(--cream)",
+              lineHeight: 1.1,
+            }}
+          >
+            Pourquoi choisir <br />
+            <span className="text-gold-gradient">artisansEXPERT</span>
           </h2>
-          <p className="text-slate-600 max-w-2xl mx-auto">
-            Un savoir-faire reconnu au service de votre toiture
-          </p>
         </div>
 
-        {/* Chiffres clés */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mb-16">
-          {KEY_STATS.map((stat, index) => {
-            const Icon = iconMap[stat.icon];
-            return (
-              <div
-                key={index}
-                className="bg-white rounded-2xl p-6 text-center shadow-lg hover:shadow-xl transition-shadow"
+        {/* Engagements grid */}
+        <div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px"
+          style={{ background: "var(--border-gold)" }}
+        >
+          {ENGAGEMENTS.map((eng, i) => (
+            <div
+              key={i}
+              className="reveal group flex flex-col gap-6 p-10 transition-colors duration-400"
+              style={{
+                background: "var(--surface)",
+                transitionDelay: `${i * 0.1}s`,
+              }}
+              onMouseEnter={(e) =>
+                (e.currentTarget.style.background = "var(--surface-2)")
+              }
+              onMouseLeave={(e) =>
+                (e.currentTarget.style.background = "var(--surface)")
+              }
+            >
+              {/* Roman numeral */}
+              <span
+                className="leading-none select-none transition-opacity duration-400"
+                style={{
+                  fontFamily: "var(--font-cormorant)",
+                  fontSize: "60px",
+                  fontWeight: 300,
+                  color: "var(--gold)",
+                  opacity: 0.55,
+                }}
               >
-                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  {Icon && <Icon className="w-6 h-6 text-blue-500" />}
-                </div>
-                <p className="text-3xl font-black text-slate-800 mb-1">
-                  {stat.value}
-                </p>
-                <p className="text-sm text-slate-500 font-medium">
-                  {stat.label}
+                {eng.number}
+              </span>
+
+              <div>
+                <h3
+                  className="text-[16px] font-bold mb-3"
+                  style={{
+                    fontFamily: "var(--font-syne)",
+                    color: "var(--cream)",
+                  }}
+                >
+                  {eng.title}
+                </h3>
+                <p
+                  className="text-sm leading-relaxed"
+                  style={{
+                    color: "var(--text-secondary)",
+                    fontFamily: "var(--font-syne)",
+                  }}
+                >
+                  {eng.description}
                 </p>
               </div>
-            );
-          })}
-        </div>
-
-        {/* Zone d'intervention */}
-        <div className="bg-white rounded-2xl p-8 max-w-4xl mx-auto shadow-lg">
-          <div className="text-center mb-6">
-            <div className="w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-              <MapPin className="w-7 h-7 text-white" />
             </div>
-            <h3 className="text-2xl font-bold text-slate-800 mb-2">
-              Zone d&apos;intervention
-            </h3>
-            <p className="text-slate-600">
-              Interventions dans un rayon de <span className="font-semibold text-blue-600">{INTERVENTION_RADIUS}</span>
-            </p>
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-3">
-            {COVERAGE_AREAS.map((area, index) => (
-              <span
-                key={index}
-                className="bg-slate-100 text-slate-700 px-4 py-2 rounded-full font-medium text-sm hover:bg-blue-100 hover:text-blue-600 transition-colors"
-              >
-                {area}
-              </span>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
     </section>

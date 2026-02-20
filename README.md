@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# artisansEXPERT
 
-## Getting Started
+Landing page showcase pour une marque d'artisans du bâtiment. Projet portfolio — design dark luxury, typographie éditoriale, animations CSS.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 16** (App Router)
+- **TypeScript**
+- **Tailwind CSS v4**
+- **Cormorant Garamond + Syne** via `next/font/google`
+- **react-hook-form** + **EmailJS** pour le formulaire de contact
+- **lucide-react** pour les icônes
+
+## Design
+
+Palette sombre avec accents or chaud (`#BF9944`). L'idée était de créer quelque chose qui ressemble à une marque premium — pas la landing page artisan standard avec du bleu et des ronds.
+
+Quelques choix notables :
+- Cormorant Garamond (300 italic) pour les titres display — le contraste avec Syne Black sur le hero est le point central du design
+- Grille de séparation `gap-px` avec fond gold border au lieu de cards classiques
+- Animations CSS pures (pas de lib) : `heroFadeUp`, `expandLine`, compteurs JS au scroll
+- Navbar transparente → glass blur au scroll
+
+## Structure
+
+```
+app/
+  layout.tsx        # fonts + metadata
+  page.tsx          # assemblage des sections
+  globals.css       # design system (variables CSS, animations)
+
+components/
+  layout/           # Navbar, Footer, MobileCTA
+  sections/         # Hero, Services, BeforeAfter, GalleryPreview, Testimonials
+  forms/            # QuoteForm (EmailJS)
+
+lib/
+  constants.ts      # données marque, services, témoignages
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Pour activer le formulaire de contact, remplacer dans `components/forms/QuoteForm.tsx` :
 
-## Learn More
+```ts
+await emailjs.send(
+  "YOUR_SERVICE_ID",
+  "YOUR_TEMPLATE_ID",
+  { ... },
+  "YOUR_PUBLIC_KEY"
+)
+```
 
-To learn more about Next.js, take a look at the following resources:
+par vos identifiants [EmailJS](https://www.emailjs.com/).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npm run start
+```

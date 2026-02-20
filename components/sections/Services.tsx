@@ -1,68 +1,156 @@
 "use client";
 
-import {
-  Hammer,
-  Building,
-  TreePine,
-  ArrowRight,
-} from "lucide-react";
+import { useEffect, useRef } from "react";
+import { ArrowRight } from "lucide-react";
 import { SERVICES } from "@/lib/constants";
 
-const iconMap: Record<string, React.ElementType> = {
-  Hammer,
-  Building,
-  TreePine,
-};
-
-// Palette unifiée bleu pour tous les services
-const blueColors = {
-  border: "border-blue-500",
-  iconBg: "bg-blue-50",
-  iconText: "text-blue-600",
-  iconHoverBg: "group-hover:bg-blue-600",
-  linkText: "text-blue-600",
-  badgeBg: "bg-blue-100",
-  badgeText: "text-blue-700",
-};
-
 export default function Services() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.querySelectorAll(".reveal").forEach((el, i) => {
+            setTimeout(() => el.classList.add("visible"), i * 90);
+          });
+        });
+      },
+      { threshold: 0.08 }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="services"
-      className="py-20 container mx-auto px-4 -mt-20 relative z-30"
+      ref={sectionRef}
+      className="py-32"
+      style={{ background: "var(--dark)" }}
     >
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {SERVICES.map((service) => {
-          const Icon = iconMap[service.icon];
-
-          return (
-            <div
-              key={service.id}
-              className={`bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition hover:-translate-y-2 border-b-4 ${blueColors.border} group`}
-            >
-              <div
-                className={`w-14 h-14 ${blueColors.iconBg} rounded-full flex items-center justify-center ${blueColors.iconText} text-2xl mb-6 ${blueColors.iconHoverBg} group-hover:text-white transition`}
+      <div className="max-w-7xl mx-auto px-6 md:px-14 lg:px-24 xl:px-32">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
+          <div className="reveal">
+            <div className="flex items-center gap-4 mb-5">
+              <div className="h-px w-8" style={{ background: "var(--gold)" }} />
+              <span
+                className="text-[10px] tracking-[0.32em] uppercase"
+                style={{ color: "var(--gold)", fontFamily: "var(--font-syne)" }}
               >
-                {Icon && <Icon className="w-6 h-6" />}
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-slate-800">
+                Nos expertises
+              </span>
+            </div>
+            <h2
+              className="leading-none"
+              style={{
+                fontFamily: "var(--font-cormorant)",
+                fontSize: "clamp(44px, 5.5vw, 76px)",
+                fontWeight: 400,
+                fontStyle: "italic",
+                color: "var(--cream)",
+              }}
+            >
+              Ce que nous <br />
+              <span style={{ color: "var(--gold)" }}>maîtrisons</span>
+            </h2>
+          </div>
+          <p
+            className="reveal max-w-xs text-sm leading-relaxed"
+            style={{
+              color: "var(--text-secondary)",
+              fontFamily: "var(--font-syne)",
+            }}
+          >
+            Six domaines d&apos;excellence, un seul interlocuteur, une seule
+            exigence de résultat.
+          </p>
+        </div>
+
+        {/* Grid */}
+        <div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px"
+          style={{ background: "var(--border-gold)" }}
+        >
+          {SERVICES.map((service, i) => (
+            <a
+              key={service.id}
+              href="#devis"
+              className="reveal group relative flex flex-col p-10 overflow-hidden transition-colors duration-400"
+              style={{
+                background: "var(--surface)",
+                transitionDelay: `${i * 0.05}s`,
+              }}
+              onMouseEnter={(e) =>
+                (e.currentTarget.style.background = "var(--surface-2)")
+              }
+              onMouseLeave={(e) =>
+                (e.currentTarget.style.background = "var(--surface)")
+              }
+            >
+              {/* Number */}
+              <span
+                className="block mb-8 leading-none select-none transition-colors duration-400"
+                style={{
+                  fontFamily: "var(--font-cormorant)",
+                  fontSize: "clamp(52px, 4.5vw, 68px)",
+                  fontWeight: 300,
+                  color: "var(--text-dim)",
+                }}
+              >
+                {service.number}
+              </span>
+
+              {/* Gold accent line that expands on hover */}
+              <div
+                className="mb-6 h-px transition-all duration-500 group-hover:w-16"
+                style={{ background: "var(--gold)", width: "32px" }}
+              />
+
+              {/* Title */}
+              <h3
+                className="text-[17px] font-bold mb-4 leading-snug"
+                style={{
+                  fontFamily: "var(--font-syne)",
+                  color: "var(--cream)",
+                }}
+              >
                 {service.title}
               </h3>
-              <p className="text-slate-600 mb-4 text-sm leading-relaxed">
+
+              {/* Description */}
+              <p
+                className="text-sm leading-relaxed flex-1 mb-8"
+                style={{
+                  color: "var(--text-secondary)",
+                  fontFamily: "var(--font-syne)",
+                }}
+              >
                 {service.description}
               </p>
-              {service.link && (
-                <a
-                  href={service.link}
-                  className={`${blueColors.linkText} font-bold text-sm hover:underline flex items-center gap-1`}
-                >
-                  {service.linkText}
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              )}
-            </div>
-          );
-        })}
+
+              {/* Hover CTA */}
+              <div
+                className="flex items-center gap-2 text-[10px] font-bold tracking-[0.18em] uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                style={{
+                  color: "var(--gold)",
+                  fontFamily: "var(--font-syne)",
+                }}
+              >
+                Demander un devis
+                <ArrowRight className="w-3.5 h-3.5" />
+              </div>
+
+              {/* Bottom border reveal on hover */}
+              <div
+                className="absolute bottom-0 left-0 h-0.5 w-0 group-hover:w-full transition-all duration-500"
+                style={{ background: "var(--gold)" }}
+              />
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );

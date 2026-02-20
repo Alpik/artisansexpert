@@ -1,79 +1,55 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Syne } from "next/font/google";
 import "./globals.css";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { CookieConsent } from "@/components/CookieConsent";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const syne = Syne({
+  variable: "--font-syne",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://xavier-multiservice-habitat.fr"),
+  metadataBase: new URL("https://artisansexpert.fr"),
   title: {
-    default: "Xavier Multiservice Habitat - Couverture, Charpente, Terrasse à Brest",
-    template: "%s | Xavier Multiservice Habitat",
+    default: "artisansEXPERT — L'Excellence Artisanale",
+    template: "%s | artisansEXPERT",
   },
   description:
-    "Artisan couvreur à Brest avec 30 ans d'expérience. Spécialiste couverture, charpenterie et construction de terrasses. Devis gratuit au 07 83 55 10 44.",
+    "Des artisans qualifiés pour tous vos travaux de rénovation, construction et aménagement. Couverture, charpente, maçonnerie, terrasses. Devis gratuit.",
   keywords: [
+    "artisans expert",
     "couvreur Brest",
-    "couvreur Finistère",
     "charpentier Brest",
+    "maçon Brest",
+    "rénovation Brest",
+    "artisan bâtiment Finistère",
     "construction terrasse Brest",
-    "rénovation toiture Brest",
-    "artisan couvreur",
-    "toiture Bretagne",
-    "charpente Brest",
-    "terrasse bois Brest",
-    "Xavier Multiservice Habitat",
+    "isolation Brest",
   ],
-  authors: [{ name: "Xavier Multiservice Habitat" }],
-  creator: "Xavier Multiservice Habitat",
-  publisher: "Xavier Multiservice Habitat",
-  formatDetection: {
-    telephone: true,
-    email: false,
-    address: true,
-  },
+  authors: [{ name: "artisansEXPERT" }],
+  creator: "artisansEXPERT",
   openGraph: {
-    title: "Xavier Multiservice Habitat - Couverture, Charpente, Terrasse à Brest",
+    title: "artisansEXPERT — L'Excellence Artisanale",
     description:
-      "Artisan couvreur à Brest avec 30 ans d'expérience. Couverture, charpenterie, construction de terrasses. Devis gratuit.",
-    url: "https://xavier-multiservice-habitat.fr",
-    siteName: "Xavier Multiservice Habitat",
+      "Des artisans qualifiés pour tous vos travaux. Couverture, charpente, maçonnerie, terrasses. Devis gratuit.",
+    siteName: "artisansEXPERT",
     locale: "fr_FR",
     type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: "Xavier Multiservice Habitat - Couvreur Brest",
-    description:
-      "Artisan couvreur avec 30 ans d'expérience. Devis gratuit au 07 83 55 10 44.",
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  verification: {
-    google: "votre-code-verification-google",
-  },
-  alternates: {
-    canonical: "https://xavier-multiservice-habitat.fr",
   },
 };
 
@@ -83,15 +59,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
+    <html lang="fr" className={`${cormorant.variable} ${syne.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-50 text-slate-800`}
-      >
+      <body className="antialiased">
         <GoogleAnalytics />
-        <JsonLd />
         {children}
         <CookieConsent />
       </body>
